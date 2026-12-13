@@ -1,25 +1,10 @@
-export function pintarTablero() {
-  const tableroSudoku = document.querySelector("#sudoku");
-  const NUM_CASILLAS = 81;
-
-  var inputElement = null;
-  for (var i = 0; i < NUM_CASILLAS; i++) {
-    inputElement = document.createElement("input");
-    inputElement.setAttribute("type", "number");
-    inputElement.setAttribute("min", "1");
-    inputElement.setAttribute("max", "9");
-    //Se añade una clase sección impar a aquellos que se encuentren
-    //en una seccion 3x3
-    if (
-      ((i % 9 == 0 || i % 9 == 1 || i % 9 == 2) && i < 21) ||
-      ((i % 9 == 6 || i % 9 == 7 || i % 9 == 8) && i < 27) ||
-      ((i % 9 == 3 || i % 9 == 4 || i % 9 == 5) && i > 27 && i < 53) ||
-      ((i % 9 == 0 || i % 9 == 1 || i % 9 == 2) && i > 53) ||
-      ((i % 9 == 6 || i % 9 == 7 || i % 9 == 8) && i > 53)
-    ) {
-      inputElement.classList.add("seccion_impar");
-    }
-    //Se añaden los inputs generados al tablero del sudoku
-    tableroSudoku.appendChild(inputElement);
+function pintarTablero() {
+  const tablero = document.querySelector("#sudoku");
+  for (let i = 0; i < 81; i++) {
+    const input = document.createElement("input");
+    input.inputMode = "numeric";
+    const caja = Math.floor(i / 27) * 3 + Math.floor((i % 9) / 3);
+    if (caja % 2 === 0) input.classList.add("seccion_impar");
+    tablero.appendChild(input);
   }
 }

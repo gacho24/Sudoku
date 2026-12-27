@@ -3,26 +3,147 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ececf1">
     <title>Resolutor de Sudoku</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237b1fe6'/%3E%3Cpath d='M9 5v14M15 5v14M5 9h14M5 15h14' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles/styles.css">
 </head>
 
 <body>
-    <div class="resolutor_sudoku">
-        <h1 class="intro">Resolutor de Sudoku</h1>
-        <p class="desc">Programa que resuelve un sudoku usando un algoritmo de <span
-                class="decorator_elem">retroceso</span></p>
-        <p class="instr_1">&#8594 Introduce un sudoku válido. Después pulsa el botón
-            <span class="decorator_elem">Resolver</span> para ver la solución</p>
-        <p class="instr_2">&#8594 Pulsa el botón <span class="decorator_elem">Limpiar</span>
-            para vaciar el tablero</p>
-        <div id="sudoku" class="sudoku"></div>
-        <button type="button" id="btn_solve" class="btn_solve">Resolver</button>
-        <button type="button" id="btn_clear" class="btn_clear">Limpiar</button>
+    <svg hidden>
+        <defs>
+            <symbol id="i-nuevo" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-abajo" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+            <symbol id="i-pegar" viewBox="0 0 24 24"><path d="M9 5H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 3.5h6v3H9zM12 10v6m-2.5-2.5L12 16l2.5-2.5"/></symbol>
+            <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+            <symbol id="i-limpiar" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/></symbol>
+            <symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/></symbol>
+            <symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+            <symbol id="i-rehacer" viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9H10a5.5 5.5 0 0 0 0 11h3"/></symbol>
+            <symbol id="i-notas" viewBox="0 0 24 24"><path d="m5 19 1-4L16.5 4.5l3 3L9 18zM14 7l3 3"/></symbol>
+            <symbol id="i-candidatas" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8.5 8.5v.1M12 8.5v.1M15.5 8.5v.1M8.5 12v.1M15.5 12v.1M12 15.5v.1"/></symbol>
+            <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M9 6h11v12H9l-5-6zM12 9.5l5 5M17 9.5l-5 5"/></symbol>
+            <symbol id="i-pista" viewBox="0 0 24 24"><path d="M9 16.5c0-2-3-3.200-3-7a6 6 0 0 1 12 0c0 3.800-3 5-3 7zM9.500 20h5"/></symbol>
+            <symbol id="i-resolver" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+            <symbol id="i-bien" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.200 12.300 2.600 2.600 5-5.300"/></symbol>
+            <symbol id="i-aviso" viewBox="0 0 24 24"><path d="M12 4 3 19.500h18zM12 10v4.500M12 17v.1"/></symbol>
+            <symbol id="i-mal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+            <symbol id="i-tablero" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.300 4v16M14.700 4v16M4 9.300h16M4 14.700h16"/></symbol>
+            <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+            <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5.500" y="11" width="13" height="9" rx="1.500"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></symbol>
+            <symbol id="i-abierto" viewBox="0 0 24 24"><rect x="5.500" y="11" width="13" height="9" rx="1.500"/><path d="M8.500 11V7.500a3.500 3.500 0 0 1 6.800-1.200"/></symbol>
+            <symbol id="i-tiempo" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 1.500M9.500 3h5"/></symbol>
+            <symbol id="i-revisar" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5M8 10.600l1.900 1.900 3.200-3.500"/></symbol>
+            <symbol id="i-poner" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+        </defs>
+    </svg>
+
+    <header class="cabecera">
+        <div class="marco">
+            <h1><span class="escudo"><svg><use href="#i-tablero"/></svg></span>Sudoku</h1>
+            <nav aria-label="Tablero">
+                <details class="menu" id="menu_nuevo">
+                    <summary aria-label="Nuevo" title="Nuevo"><svg><use href="#i-nuevo"/></svg><span>Nuevo</span><svg class="punta"><use href="#i-abajo"/></svg></summary>
+                    <div class="lista">
+                        <button type="button" data-nuevo="facil"><i class="nivel" data-n="1"></i>Fácil</button>
+                        <button type="button" data-nuevo="medio"><i class="nivel" data-n="2"></i>Medio</button>
+                        <button type="button" data-nuevo="dificil"><i class="nivel" data-n="3"></i>Difícil</button>
+                    </div>
+                </details>
+                <button type="button" id="btn_pegar" title="Pegar un sudoku"><svg><use href="#i-pegar"/></svg><span>Pegar</span></button>
+                <button type="button" id="btn_copiar" title="Copiar el tablero"><svg><use href="#i-copiar"/></svg><span>Copiar</span></button>
+                <button type="button" id="btn_clear" title="Vaciar el tablero"><svg><use href="#i-limpiar"/></svg><span>Limpiar</span></button>
+                <button type="button" id="btn_ayuda" title="Ayuda"><svg><use href="#i-ayuda"/></svg><span class="oculto">Ayuda</span></button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="estado">
+        <div class="marco">
+            <p id="estado" role="status"><svg><use href="#i-tablero"/></svg><strong></strong></p>
+            <p id="nivel" class="ficha" hidden><i class="nivel"></i><span></span></p>
+            <button type="button" id="btn_jugar" class="jugar" hidden><svg><use href="#i-candado"/></svg><span></span></button>
+            <p id="avance" class="avance"><span class="barra" role="progressbar" aria-label="Casillas llenas" aria-valuemin="0" aria-valuemax="81"><i></i></span></p>
+            <p id="tiempo" class="tiempo" hidden><svg><use href="#i-tiempo"/></svg><time></time></p>
+        </div>
     </div>
+
+    <main class="marco">
+        <div id="sudoku" class="sudoku" role="grid" aria-label="Tablero de sudoku"></div>
+
+        <section class="mandos" aria-label="Mandos">
+            <div class="utiles">
+                <button type="button" id="btn_deshacer" title="Deshacer (Ctrl+Z)"><svg><use href="#i-deshacer"/></svg>Deshacer</button>
+                <button type="button" id="btn_rehacer" title="Rehacer (Ctrl+Y)"><svg><use href="#i-rehacer"/></svg>Rehacer</button>
+                <button type="button" id="btn_borrar" title="Borrar la casilla (Supr)"><svg><use href="#i-borrar"/></svg>Borrar</button>
+                <button type="button" id="btn_revisar" title="Marcar las cifras que están mal"><svg><use href="#i-revisar"/></svg>Revisar</button>
+                <button type="button" id="btn_notas" aria-pressed="false" title="Escribir notas (N)"><svg><use href="#i-notas"/></svg>Notas</button>
+                <button type="button" id="btn_candidatas" aria-pressed="false" title="Ver las cifras posibles (C)"><svg><use href="#i-candidatas"/></svg>Posibles</button>
+            </div>
+            <div id="teclado" class="teclado" aria-label="Cifras" role="group"></div>
+            <div class="principales">
+                <button type="button" id="btn_pista" class="pista" title="Siguiente paso explicado (P)"><svg><use href="#i-pista"/></svg>Pista</button>
+                <button type="button" id="btn_solve" class="resolver"><svg><use href="#i-resolver"/></svg><span>Resolver</span></button>
+            </div>
+            <div id="tarjeta" class="tarjeta" role="status" hidden>
+                <svg><use href="#i-pista"/></svg>
+                <p></p>
+                <button type="button" id="btn_poner"><svg><use href="#i-poner"/></svg>Poner</button>
+                <button type="button" id="btn_cerrar" aria-label="Cerrar la pista"><svg><use href="#i-cerrar"/></svg></button>
+            </div>
+        </section>
+    </main>
+
+    <p id="aviso" class="aviso" role="alert" hidden></p>
+
+    <dialog id="dialogo_pegar" aria-labelledby="titulo_pegar">
+        <form method="dialog">
+            <h2 id="titulo_pegar">Pegar sudoku</h2>
+            <textarea id="texto_pegar" rows="4" spellcheck="false" autocomplete="off" aria-label="Las 81 casillas" placeholder="53..7....6..195....98....6."></textarea>
+            <p class="menor" id="cuenta_pegar">81 casillas. Los huecos, con 0 o punto.</p>
+            <div class="pie">
+                <button type="button" data-cierra>Volver</button>
+                <button type="submit" class="resolver" id="btn_cargar" disabled>Cargar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="dialogo_ayuda" aria-labelledby="titulo_ayuda">
+        <h2 id="titulo_ayuda">Ayuda</h2>
+        <ul class="leyenda">
+            <li><b class="muestra fija">5</b>De la partida</li>
+            <li><b class="muestra tuya">5</b>Tuya</li>
+            <li><b class="muestra ayuda">5</b>De una pista</li>
+            <li><b class="muestra resuelta">5</b>Resuelta</li>
+            <li><b class="muestra mal">5</b>Mal o repetida</li>
+        </ul>
+        <ul class="teclas">
+            <li><kbd>←↑↓→</kbd>Moverse</li>
+            <li><kbd>1–9</kbd>Escribir</li>
+            <li><kbd>Supr</kbd>Borrar</li>
+            <li><kbd>N</kbd>Notas</li>
+            <li><kbd>C</kbd>Posibles</li>
+            <li><kbd>P</kbd>Pista</li>
+            <li><kbd>Ctrl Z</kbd>Deshacer</li>
+            <li><kbd>Ctrl V</kbd>Pegar sudoku</li>
+        </ul>
+        <div class="pie"><button type="button" data-cierra>Volver</button></div>
+    </dialog>
+
+    <dialog id="dialogo_final" aria-labelledby="titulo_final">
+        <h2 id="titulo_final">¡Completado!</h2>
+        <dl class="ficha_final">
+            <div><svg><use href="#i-tablero"/></svg><dt>Nivel</dt><dd id="final_nivel"></dd></div>
+            <div><svg><use href="#i-tiempo"/></svg><dt>Tiempo</dt><dd id="final_tiempo"></dd></div>
+            <div><svg><use href="#i-pista"/></svg><dt>Pistas</dt><dd id="final_pistas"></dd></div>
+        </dl>
+        <div class="pie"><button type="button" class="resolver" data-cierra>Seguir</button></div>
+    </dialog>
+
     <script src="scripts/resolutor.js"></script>
+    <script src="scripts/pistas.js"></script>
+    <script src="scripts/partida.js"></script>
     <script src="scripts/pintarTablero.js"></script>
     <script src="scripts/app.js"></script>
 </body>

@@ -39,4 +39,17 @@ const imposible = [...entrada];
 imposible[2] = 1;
 assert.equal(validarSudoku(imposible), true);
 assert.equal(resolverSudoku(imposible), null);
+
+// Cumple las reglas pero no tiene salida: antes dejaba la página colgada medio minuto.
+const callejon = Array.from(
+  ".....5.8....6.1.43..........1.5........1.6...3.......553.....61........4.........",
+  (cifra) => Number(cifra) || 0
+);
+const inicio = performance.now();
+assert.equal(validarSudoku(callejon), true);
+assert.equal(resolverSudoku(callejon), null);
+assert.ok(performance.now() - inicio < 1500);
+
+require("./test-pistas.js");
+require("./test-partida.js");
 console.log("Todas las pruebas han pasado.");

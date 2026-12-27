@@ -1,31 +1,43 @@
-﻿# Resolutor de Sudoku
+# Resolutor de Sudoku
 
-Aplicación en JavaScript para resolver sudokus de 9 × 9 en el navegador. Funciona sin conexión y sin instalar dependencias.
+Resuelve sudokus de 9 × 9, explica el siguiente paso y crea otros nuevos. Funciona en el navegador, en ordenador y en móvil, sin instalar nada.
 
-## Uso
+### [▶ Abrir la aplicación](https://gacho24.github.io/Sudoku/)
 
-1. Abre `index.html` en el navegador.
-2. Introduce una cifra del 1 al 9 por casilla y deja en blanco las que quieras resolver.
-3. Pulsa **Resolver** para completar el tablero. Puedes editarlo y volver a resolverlo o pulsar **Limpiar** para empezar de cero.
+![Una pista explicada: en esta caja, el 5 solo cabe aquí](imagenes/pista.png)
 
-La aplicación avisa si hay valores inválidos o cifras repetidas en una fila, columna o caja de 3 × 3. Si las pistas cumplen esas reglas pero impiden completar el tablero, muestra «Este sudoku no tiene solución».
+## Qué hace
 
-## Algoritmo
+- **Resolver** rellena los huecos y **Quitar** los vuelve a vaciar.
+- **Pista** ilumina la zona y explica por qué va ahí esa cifra.
+- **Nuevo** crea un sudoku fácil, medio o difícil.
+- **Pegar** lee 81 casillas seguidas, con 0 o punto en los huecos. **Copiar** hace lo contrario.
+- **Jugar** fija las cifras y pone en marcha el reloj. **Editar** las suelta.
+- **Revisar** marca en rojo las cifras que están mal.
+- **Notas** apunta cifras pequeñas y **Posibles** enseña las que caben en cada casilla.
 
-En cada intento, la aplicación lee las 81 casillas y representa los huecos con ceros. Tras validar las pistas, el algoritmo de retroceso (*backtracking*) trabaja sobre una copia del tablero.
+La barra de arriba avisa si hay cifras repetidas y dice si el sudoku tiene una solución, varias o ninguna. La partida se guarda solo en tu navegador: no se envía nada a ningún sitio.
 
-En cada paso elige la casilla vacía más restringida, la que tiene menos cifras posibles. Prueba cada candidata y continúa de forma recursiva. Si alguna casilla se queda sin opciones, retrocede y prueba otra cifra. Devuelve la primera solución que encuentra o indica que ha agotado las posibilidades.
+| Cifras posibles | En el móvil |
+|:---:|:---:|
+| <img src="imagenes/posibles.png" alt="Tablero con las cifras posibles de cada casilla" width="560"> | <img src="imagenes/movil.png" alt="La aplicación en un móvil" width="190"> |
+
+## Usarlo sin conexión
+
+Descarga el repositorio y abre `index.html`. Es HTML, CSS y JavaScript, sin dependencias.
+
+## Cómo resuelve
+
+Usa retroceso (*backtracking*) sobre una copia del tablero. En cada paso busca dónde hay menos opciones: una casilla con pocas cifras posibles, o una cifra con pocos sitios en su fila, columna o caja. Prueba cada opción y, si se queda sin salida, retrocede. Mirar las dos cosas descarta enseguida los sudokus sin solución.
+
+El nivel depende de los pasos que hacen falta para completarlo sin probar.
 
 ## Pruebas
 
-Con Node.js instalado, ejecuta desde la raíz del repositorio
+Con Node.js instalado:
 
 ```sh
 node test.js
 ```
 
-Las pruebas comprueban dos resoluciones consecutivas, entradas inválidas, un sudoku sin solución y la solución esperada de un sudoku conocido, incluido el caso de recibirlo ya resuelto.
-
-## GitHub Pages
-
-Para publicar la aplicación, abre **Settings → Pages** en GitHub. En **Build and deployment**, elige **Deploy from a branch**, selecciona la rama `main` y la carpeta `/ (root)`, y pulsa **Save**. El archivo `index.html` está en la raíz y usa rutas relativas para los estilos y los scripts.
+Comprueban las soluciones, las entradas inválidas, los sudokus sin salida, las pistas, los sudokus nuevos y el estado del tablero.
